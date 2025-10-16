@@ -21,7 +21,8 @@ def create_number_list(start, end):
     """
     # TODO: Implement this function
     # Hint: Use range() and convert to list
-    pass
+    list_number = list(range(start, end + 1))
+    return list_number
 
 
 def filter_even_numbers(numbers):
@@ -40,7 +41,13 @@ def filter_even_numbers(numbers):
     """
     # TODO: Implement this function
     # You can use a loop or list comprehension
-    pass
+    even_numbers = [num for num in numbers if num % 2 == 0]
+    return even_numbers
+    # on peut utiliser une boucle aussi :
+    #even_numbers = []
+    #for num in numbers:
+        #if num % 2 == 0:
+            #even_numbers.append(num)
 
 
 def square_numbers(numbers):
@@ -59,7 +66,8 @@ def square_numbers(numbers):
     """
     # TODO: Implement this function
     # Hint: Try a list comprehension!
-    pass
+    squares = [num**2 for num in numbers]
+    return squares
 
 
 def find_max_min(numbers):
@@ -78,7 +86,9 @@ def find_max_min(numbers):
     """
     # TODO: Implement this function
     # You can use max() and min() built-in functions
-    pass
+    maximum = max(numbers)
+    minimum = min(numbers)
+    return (maximum, minimum)
 
 
 def remove_duplicates(items):
@@ -98,7 +108,14 @@ def remove_duplicates(items):
     # TODO: Implement this function
     # Hint: You can use a loop and check if item is already in result list
     # Or convert to set and back to list (but this doesn't preserve order)
-    pass
+    unique_items = []
+    for item in items:
+        if item not in unique_items:
+            unique_items.append(item)
+    # on peut faire avec set (un ensemble) ça enleve automatiquement les doublons
+    # unique_items = list(set(items))
+    # mais ça ne préserve pas l'ordre des éléments
+    return unique_items
 
 
 def merge_lists(list1, list2):
@@ -121,7 +138,17 @@ def merge_lists(list1, list2):
     """
     # TODO: Implement this function
     # Hint: Use a loop with index, handle different lengths
-    pass
+    # ici si on met pas if ça fonctionne car les listes ont la même longueur 
+    # mais si elles n'ont pas la même longueur ça plante car ça ne peut pas renvoyer
+    # un élément qui n'existe pas
+    merged = []
+    len1, len2 = len(list1), len(list2)
+    for i in range(max(len1, len2)):
+        if i < len1:
+            merged.append(list1[i])
+        if i < len2:
+            merged.append(list2[i])
+    return merged
 
 
 def list_statistics(numbers):
@@ -143,7 +170,14 @@ def list_statistics(numbers):
 
     # TODO: Implement this function
     # Calculate and return a dictionary with the statistics
-    pass
+    list_statistics = {
+        "sum": sum(numbers),
+        "average": sum(numbers) / len(numbers),
+        "count": len(numbers),
+        "max": max(numbers),
+        "min": min(numbers)
+    }
+    return list_statistics
 
 
 def chunk_list(items, chunk_size):
@@ -163,7 +197,12 @@ def chunk_list(items, chunk_size):
     """
     # TODO: Implement this function
     # Hint: Use list slicing in a loop
-    pass
+    list_chunks = []
+    for i in range(0, len(items), chunk_size):
+        list_chunks.append(items[i:i + chunk_size])
+    # .append() ajoute l'element tel qu'il est a la liste list_chunks
+    # .extend() ajoute chaque élément de l'élément à la liste list_chunks
+    return list_chunks
 
 
 # Test cases
